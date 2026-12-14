@@ -1,7 +1,7 @@
-[Setup]
+﻿[Setup]
 AppId={{8F4B2A9E-7C1D-4E53-9A2B-1D8E4C7A9012}
 AppName=Okul Reels Stüdyosu
-AppVersion=1.0.0
+AppVersion=1.0.1
 AppPublisher=Bahri Alp Ortaokulu
 DefaultDirName={localappdata}\OkulReelsStudyosu
 DefaultGroupName=Okul Reels Stüdyosu
@@ -34,3 +34,4 @@ Name: "{autodesktop}\Okul Reels Stüdyosu"; Filename: "{app}\OkulReelsStudyosu.e
 
 [Run]
 Filename: "{app}\OkulReelsStudyosu.exe"; Description: "Okul Reels Stüdyosu'nu şimdi başlat"; Flags: nowait postinstall skipifsilent
+

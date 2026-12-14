@@ -8,10 +8,9 @@ for /f "tokens=2 delims=:" %%a in ('ipconfig ^| findstr /i "IPv4"') do (
 :found
 set "IP=%IP: =%"
 echo ============================================================
-echo   Okul Reels Studyosu (Yerel Ag Paylasimi) Baslatiliyor...
+echo   Okul Reels Studyosu (Ag Paylasimi) Arka Planda Baslatildi
 echo   Bu Bilgisayar : http://localhost:8000
 echo   Okul Agi / Wi-Fi: http://%IP%:8000
 echo ============================================================
-start "" http://localhost:8000
-".venv\Scripts\python.exe" -m uvicorn web.backend.app:app --host 0.0.0.0 --port 8000
-pause
+start "" ".venv\Scripts\pythonw.exe" "desktop_app.py" --ag
+timeout /t 4 >nul

@@ -5,6 +5,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageOps
 
+from motor.utils import no_window_kwargs, probe_video
+
 TRANSITION_PRESETS: Dict[str, Dict[str, Any]] = {
     "dinamik": {
         "duration": 0.24,
@@ -263,7 +265,7 @@ def prepare_clip(
             "17",
             str(trimmed_path.resolve()),
         ]
-    subprocess.run(cmd_trim, cwd=str(work_dir.resolve()), check=True, capture_output=True)
+    subprocess.run(cmd_trim, cwd=str(work_dir.resolve()), check=True, capture_output=True, **no_window_kwargs())
 
     if not stabilize:
         shutil.move(str(trimmed_path), str(out_path))
@@ -281,7 +283,7 @@ def prepare_clip(
         "null",
         "-",
     ]
-    subprocess.run(cmd_detect, cwd=str(work_dir.resolve()), check=True, capture_output=True)
+    subprocess.run(cmd_detect, cwd=str(work_dir.resolve()), check=True, capture_output=True, **no_window_kwargs())
 
     cmd_transform = [
         ffmpeg_bin,
@@ -306,7 +308,7 @@ def prepare_clip(
             str(out_path.resolve()),
         ]
     )
-    subprocess.run(cmd_transform, cwd=str(work_dir.resolve()), check=True, capture_output=True)
+    subprocess.run(cmd_transform, cwd=str(work_dir.resolve()), check=True, capture_output=True, **no_window_kwargs())
 
 
 def prepare_photo(
@@ -431,7 +433,7 @@ def prepare_photo(
             str(out_path.resolve()),
         ]
 
-    subprocess.run(cmd, cwd=str(work_dir.resolve()), check=True, capture_output=True)
+    subprocess.run(cmd, cwd=str(work_dir.resolve()), check=True, capture_output=True, **no_window_kwargs())
 
 
 def _stitch_group(
@@ -500,7 +502,7 @@ def _stitch_group(
             str(out_path.resolve()),
         ]
     )
-    subprocess.run(cmd_stitch, check=True, capture_output=True)
+    subprocess.run(cmd_stitch, check=True, capture_output=True, **no_window_kwargs())
     return elapsed
 
 
@@ -594,20 +596,35 @@ def build_reels(
 
     # 2. Overlay Title + configurable corner logo + slim progress bar
     branded_main = work_dir / "branded_main.mp4"
-    overlay_inputs = ["-i", str(stitched_path.resolve()), "-i", str(title_asset.resolve())]
+    title_is_png = title_asset.suffix.lower() == ".png"
+    title_dur = min(3.5, max(1.0, total_main_dur - 0.25))
+
+    overlay_inputs = ["-i", str(stitched_path.resolve())]
+    if title_is_png:
+        overlay_inputs.extend(
+            ["-loop", "1", "-framerate", str(fps), "-t", f"{title_dur:.3f}", "-i", str(title_asset.resolve())]
+        )
+    else:
+        overlay_inputs.extend(["-i", str(title_asset.resolve())])
+    input_count = 2
 
     logo_path = Path(config.get("logo_yolu", "marka/logo.png"))
     show_logo = bool(config.get("logo_goster", True)) and logo_path.is_file()
+    logo_idx = -1
     if show_logo:
+        logo_idx = input_count
         overlay_inputs.extend(["-i", str(logo_path.resolve())])
+        input_count += 1
 
     fc = ["[0:v]setpts=PTS-STARTPTS[vm]"]
-    if title_asset.suffix.lower() == ".png":
+    if title_is_png:
+        fade_out_st = max(0.35, title_dur - 0.3)
         fc.append(
             f"[1:v]scale={width}:{height},format=rgba,"
-            "fade=t=in:st=0:d=0.3:alpha=1,fade=t=out:st=3.2:d=0.3:alpha=1[vt]"
+            f"fade=t=in:st=0:d=0.3:alpha=1,fade=t=out:st={fade_out_st:.3f}:d=0.3:alpha=1,"
+            "setpts=PTS-STARTPTS+0.15/TB[vt]"
         )
-        fc.append("[vm][vt]overlay=0:0:enable='between(t,0.15,3.65)'[vtit]")
+        fc.append("[vm][vt]overlay=0:0:eof_action=pass[vtit]")
     else:
         fc.append(f"[1:v]scale={width}:{height},setpts=PTS-STARTPTS+0.15/TB[vt]")
         fc.append("[vm][vt]overlay=0:0:eof_action=pass[vtit]")
@@ -617,14 +634,14 @@ def build_reels(
         logo_size = max(36, int(round(int(config.get("logo_boyutu", 156)) * scale_f)))
         logo_alpha = max(0.2, min(1.0, float(config.get("logo_opaklik", 0.94))))
         pos_expr = _logo_overlay_expr(config.get("logo_konumu", "sol_ust"), scale_f)
-        fc.append(f"[2:v]scale={logo_size}:-1,format=rgba,colorchannelmixer=aa={logo_alpha:.2f}[lg]")
+        fc.append(f"[{logo_idx}:v]scale={logo_size}:-1,format=rgba,colorchannelmixer=aa={logo_alpha:.2f}[lg]")
         fc.append(f"{cur}[lg]overlay={pos_expr}[vlog]")
         cur = "[vlog]"
 
     if config.get("ilerleme_cubugu", True):
         bar_color = config.get("ikincil_renk", "#E3A82B")
         bar_h = max(4, int(round(8 * scale_f)))
-        bar_idx = len(overlay_inputs) // 2
+        bar_idx = input_count
         overlay_inputs.extend(
             [
                 "-f",
@@ -633,6 +650,7 @@ def build_reels(
                 f"color=c={bar_color}@0.95:s={width}x{bar_h}:r={fps}:d={total_main_dur:.3f}",
             ]
         )
+        input_count += 1
         fc.append(
             f"{cur}[{bar_idx}:v]overlay=x='-W+(W*(t/{total_main_dur:.3f}))':y=H-{bar_h}:shortest=1[vfin]"
         )
@@ -664,12 +682,14 @@ def build_reels(
             str(branded_main.resolve()),
         ]
     )
-    subprocess.run(cmd_brand, check=True, capture_output=True)
+    subprocess.run(cmd_brand, check=True, capture_output=True, **no_window_kwargs())
 
     # 3. Smooth crossfade into outro + 48kHz stereo normalized audio (+ optional ambient mix)
-    outro_fade = 0.4
-    outro_offset = max(0.5, total_main_dur - outro_fade)
-    total_final_dur = outro_offset + outro_dur
+    actual_main_dur = probe_video(str(branded_main)).get("duration") or total_main_dur
+    actual_outro_dur = probe_video(str(outro_asset)).get("duration") or outro_dur
+    outro_fade = min(0.4, max(0.15, actual_main_dur * 0.25))
+    outro_offset = max(0.5, actual_main_dur - outro_fade)
+    total_final_dur = outro_offset + actual_outro_dur
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     final_inputs = [
@@ -759,7 +779,7 @@ def build_reels(
         "192k",
         str(output_path.resolve()),
     ]
-    subprocess.run(cmd_final, check=True, capture_output=True)
+    subprocess.run(cmd_final, check=True, capture_output=True, **no_window_kwargs())
 
 
 def swap_music(
@@ -811,4 +831,4 @@ def swap_music(
         "+faststart",
         str(output_path.resolve()),
     ]
-    subprocess.run(cmd, check=True, capture_output=True)
+    subprocess.run(cmd, check=True, capture_output=True, **no_window_kwargs())

@@ -26,6 +26,10 @@ Write-Host "[2/3] PyInstaller ile OkulReelsStudyosu.exe derleniyor..."
     --hidden-import "multipart" `
     --hidden-import "motor.worker" `
     --hidden-import "uret" `
+    --hidden-import "webview" `
+    --collect-all "webview" `
+    --collect-all "pythonnet" `
+    --collect-all "clr_loader" `
     --collect-all "librosa" `
     --collect-all "soundfile" `
     --collect-all "mediapipe" `

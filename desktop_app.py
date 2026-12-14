@@ -1,6 +1,8 @@
 import json
 import os
+import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -25,6 +27,49 @@ def _ensure_streams(log_path: Path) -> None:
         sys.stdout = open(log_path, "a", encoding="utf-8", buffering=1)
     if sys.stderr is None:
         sys.stderr = sys.stdout
+
+
+def _open_app_browser_fallback(url: str) -> None:
+    """Open Edge/Chrome in borderless --app window mode, or default browser as last resort."""
+    candidates = [
+        shutil.which("msedge"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        shutil.which("chrome"),
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    ]
+    local_app = os.environ.get("LOCALAPPDATA", "")
+    if local_app:
+        candidates.append(str(Path(local_app) / "Google" / "Chrome" / "Application" / "chrome.exe"))
+
+    for exe in candidates:
+        if exe and Path(exe).is_file():
+            try:
+                subprocess.Popen([exe, f"--app={url}"])
+                return
+            except Exception:
+                pass
+    webbrowser.open(url)
+
+
+def _launch_native_window(url: str) -> bool:
+    """Open the studio inside a native Windows WebView2 desktop window."""
+    try:
+        import webview
+
+        webview.create_window(
+            "Okul Reels Stüdyosu",
+            url,
+            width=1360,
+            height=880,
+            min_size=(1024, 700),
+        )
+        webview.start()
+        return True
+    except Exception as exc:
+        print(f"Native window fallback: {exc}", flush=True)
+        return False
 
 
 def main() -> None:
@@ -56,23 +101,28 @@ def main() -> None:
     url = f"http://localhost:{port}"
 
     if _port_open("127.0.0.1", port):
-        webbrowser.open(url)
+        if not _launch_native_window(url):
+            _open_app_browser_fallback(url)
         return
-
-    def _open_when_ready() -> None:
-        for _ in range(40):
-            if _port_open("127.0.0.1", port):
-                webbrowser.open(url)
-                return
-            time.sleep(0.25)
-        webbrowser.open(url)
-
-    threading.Thread(target=_open_when_ready, daemon=True).start()
 
     import uvicorn
     from web.backend.app import app
 
-    uvicorn.run(app, host=host, port=port, log_level="warning")
+    server = uvicorn.Server(uvicorn.Config(app, host=host, port=port, log_level="warning"))
+    server_thread = threading.Thread(target=server.run, daemon=True)
+    server_thread.start()
+
+    for _ in range(40):
+        if _port_open("127.0.0.1", port):
+            break
+        time.sleep(0.25)
+
+    if _launch_native_window(url):
+        server.should_exit = True
+        server_thread.join(timeout=3)
+    else:
+        _open_app_browser_fallback(url)
+        server_thread.join()
 
 
 if __name__ == "__main__":

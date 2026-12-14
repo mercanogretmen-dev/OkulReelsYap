@@ -59,7 +59,7 @@ class JobRunner:
             "bufsize": 1,
             "env": env,
         }
-        if os.name == "nt" and getattr(sys, "frozen", False):
+        if os.name == "nt":
             popen_kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
 
         proc = subprocess.Popen(cmd, **popen_kwargs)
@@ -152,6 +152,7 @@ class JobRunner:
                 subprocess.run(
                     ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
                     capture_output=True,
+                    creationflags=subprocess.CREATE_NO_WINDOW,
                 )
             else:
                 proc.terminate()

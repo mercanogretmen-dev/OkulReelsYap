@@ -20,7 +20,7 @@ from motor.caption_gen import generate_captions
 from motor.compositor import ALL_XFADE_EFFECTS, pick_transition_preset, swap_music
 from motor.job_runner import job_runner
 from motor.updater import Updater
-from motor.utils import find_ffmpeg, find_ffprobe, load_config, probe_video
+from motor.utils import find_ffmpeg, find_ffprobe, load_config, no_window_kwargs, probe_video
 from motor.worker import compute_auto_duration
 from uret import AUDIO_EXTS, IMAGE_EXTS, VIDEO_EXTS, pick_music
 
@@ -115,6 +115,7 @@ def _ensure_thumb(src: Path) -> Path:
             ],
             check=True,
             capture_output=True,
+            **no_window_kwargs(),
         )
     return thumb_path
 

@@ -8,6 +8,13 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 
+def no_window_kwargs() -> Dict[str, Any]:
+    """Suppress flashing console windows when spawning CLI tools from pythonw/frozen GUI."""
+    if os.name == "nt":
+        return {"creationflags": subprocess.CREATE_NO_WINDOW}
+    return {}
+
+
 def _find_binary(name: str) -> str:
     """Locate ffmpeg.exe or ffprobe.exe in bundled bin/, PATH, or WinGet locations."""
     exe_name = f"{name}.exe" if os.name == "nt" and not name.endswith(".exe") else name
@@ -77,7 +84,7 @@ def probe_video(path: str, ffprobe_bin: Optional[str] = None) -> Dict[str, Any]:
         "-show_streams",
         str(path),
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True, **no_window_kwargs())
     data = json.loads(res.stdout)
 
     video_stream = next(
