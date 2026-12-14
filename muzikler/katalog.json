@@ -1,0 +1,179 @@
+[
+  {
+    "dosya": "uplifting_2_mixkit_839.mp3",
+    "tema": "teknoloji_ilham",
+    "bpm": 123.0,
+    "sure": 140.2,
+    "aciklama": "Parlak, ilham verici ve ritmik okul & teknoloji kolajı müziği (öncelikli)",
+    "anahtar_kelimeler": [
+      "robotik", "stem", "pergel", "kodlama", "teknoloji", "genel", "kolaj", "günlük", "öğrenci"
+    ]
+  },
+  {
+    "dosya": "teknoloji_digital_clouds_729.mp3",
+    "tema": "teknoloji",
+    "bpm": 107.7,
+    "sure": 96.9,
+    "aciklama": "Temiz, modern ve akıcı elektronik; bilişim ve yazılım için",
+    "anahtar_kelimeler": [
+      "bilişim", "yazılım", "yapay zeka", "bilgisayar", "arduino", "3d"
+    ]
+  },
+  {
+    "dosya": "teknoloji_pop_440.mp3",
+    "tema": "modern_pop",
+    "bpm": 112.3,
+    "sure": 102.9,
+    "aciklama": "Canlı ve modern pop-elektronik; yarışmalar, spor ve enerjik okul kolajları için",
+    "anahtar_kelimeler": [
+      "yarışma", "turnuva", "spor", "pop", "dinamik", "gençlik"
+    ]
+  },
+  {
+    "dosya": "energetic_2_mixkit_989.mp3",
+    "tema": "fen_ve_atolye",
+    "bpm": 117.5,
+    "sure": 89.2,
+    "aciklama": "Dinamik ve merak uyandıran ritim; fen deneyleri, bilim şenliği ve atölyeler için",
+    "anahtar_kelimeler": [
+      "fen", "deney", "bilim", "laboratuvar", "atölye", "maker",
+      "proje", "tübitak", "keşif", "tasarım", "matematik", "zeka"
+    ]
+  },
+  {
+    "dosya": "sanat_acoustic_1_mixkit_493.mp3",
+    "tema": "sanat_ve_edebiyat",
+    "bpm": 69.8,
+    "sure": 97.0,
+    "aciklama": "Sıcak ve sakin akustik; kitap okuma, kütüphane, resim ve el sanatları için",
+    "anahtar_kelimeler": [
+      "kitap", "okuma", "kütüphane", "edebiyat", "türkçe", "yazarlık",
+      "resim", "sanat", "sergi", "boyama", "seramik", "drama", "tiyatro"
+    ]
+  },
+  {
+    "dosya": "sanat_acoustic_2_mixkit_897.mp3",
+    "tema": "yabanci_dil",
+    "bpm": 112.3,
+    "sure": 130.1,
+    "aciklama": "Canlı ve akıcı akustik; İngilizce, yabancı dil dersleri ve konuşma kulüpleri için",
+    "anahtar_kelimeler": [
+      "ingilizce", "english", "dil", "yabancı dil", "almanca", "speaking",
+      "münazara", "kulüp", "sunum", "iletişim"
+    ]
+  },
+  {
+    "dosya": "senlik_happy_1_mixkit_1076.mp3",
+    "tema": "senlik_ve_gezi",
+    "bpm": 76.0,
+    "sure": 96.6,
+    "aciklama": "Neşeli ve enerjik; okul gezileri, bahçe etkinlikleri, kermes ve 23 Nisan/şenlikler için",
+    "anahtar_kelimeler": [
+      "gezi", "piknik", "bahçe", "şenlik", "kermes", "oyun", "eğlence",
+      "23 nisan", "çocuk", "doğa", "kamp", "müzik", "koro"
+    ]
+  },
+  {
+    "dosya": "toren_cinematic_1_mixkit_614.mp3",
+    "tema": "toren_ve_anma",
+    "bpm": 136.0,
+    "sure": 160.4,
+    "aciklama": "Sinematik ve duygusal; resmi törenler, 10 Kasım, 29 Ekim, 19 Mayıs, 18 Mart ve mezuniyet için",
+    "anahtar_kelimeler": [
+      "tören", "anma", "cumhuriyet", "29 ekim", "10 kasım", "19 mayıs",
+      "18 mart", "çanakkale", "istiklal", "bayram", "mezuniyet", "veda", "şiir", "atatürk"
+    ]
+  },
+  {
+    "dosya": "kurumsal_corporate_1_mixkit_623.mp3",
+    "tema": "kurumsal",
+    "bpm": 123.0,
+    "sure": 288.7,
+    "aciklama": "Profesyonel ve dengeli kurumsal fon; okul tanıtımı, veli toplantısı ve duyurular için",
+    "anahtar_kelimeler": [
+      "tanıtım", "duyuru", "veli", "toplantı", "kayıt", "başarı",
+      "ödül", "gurur", "akademik", "sınav", "lgs", "okul"
+    ]
+  },
+  {
+    "dosya": "kurumsal_corporate_2_mixkit_371.mp3",
+    "tema": "kurumsal_dinamik",
+    "bpm": 129.2,
+    "sure": 124.0,
+    "aciklama": "Modern ve akıcı kurumsal ritim; genel ders kolajları ve haftanın özeti videoları için",
+    "anahtar_kelimeler": [
+      "ders", "hafta", "özet", "sınıf", "etkinlik", "sosyal", "rehberlik"
+    ]
+  },
+  {
+    "dosya": "uplifting_1_mixkit_32.mp3",
+    "tema": "ilham_verici",
+    "bpm": 99.4,
+    "sure": 102.2,
+    "aciklama": "Pozitif ve umut veren melodi; değerler eğitimi, yardımlaşma ve sosyal sorumluluk için",
+    "anahtar_kelimeler": [
+      "değerler", "yardım", "sosyal sorumluluk", "sevgi", "paylaşım",
+      "öğretmenler günü", "24 kasım", "ilham"
+    ]
+  },
+  {
+    "dosya": "reels_curiosity_480.mp3",
+    "tema": "reels_kesif",
+    "bpm": 80.7,
+    "sure": 100.1,
+    "aciklama": "Instagram Reels tarzı merak uyandıran ritim; STEM, bilim, keşif ve robotik için",
+    "anahtar_kelimeler": [
+      "merak", "keşif", "stem", "robotik", "bilim", "deney", "proje"
+    ]
+  },
+  {
+    "dosya": "reels_motivating_mornings_744.mp3",
+    "tema": "reels_tanitim",
+    "bpm": 123.0,
+    "sure": 113.2,
+    "aciklama": "Popüler okul tanıtım Reels fonu; pozitif kurumsal tanıtım ve sabah enerjisi için",
+    "anahtar_kelimeler": [
+      "tanıtım", "okul tanıtımı", "kayıt", "sabah", "kampüs", "hoş geldiniz"
+    ]
+  },
+  {
+    "dosya": "reels_dreaming_big_963.mp3",
+    "tema": "reels_ilham",
+    "bpm": 95.7,
+    "sure": 124.7,
+    "aciklama": "İlham verici ve umut dolu fon; başarı hikayeleri, hedef, lise/gelecek vizyonu için",
+    "anahtar_kelimeler": [
+      "hayal", "gelecek", "başarı", "hedef", "vizyon", "ödül", "gurur"
+    ]
+  },
+  {
+    "dosya": "reels_feeling_happy_5.mp3",
+    "tema": "reels_neseli",
+    "bpm": 80.7,
+    "sure": 147.9,
+    "aciklama": "Instagram Reels’de çok sevilen neşeli ve sıcak etkinlik fonu",
+    "anahtar_kelimeler": [
+      "mutlu", "eğlence", "şenlik", "etkinlik", "teneffüs", "kutlama"
+    ]
+  },
+  {
+    "dosya": "reels_ukulele_862.mp3",
+    "tema": "reels_ukulele",
+    "bpm": 112.3,
+    "sure": 132.3,
+    "aciklama": "Sıcak ukulele akorları; sınıf içi keyifli anlar, 5. sınıflar ve el işi dersleri için",
+    "anahtar_kelimeler": [
+      "ukulele", "sıcak", "oyun", "resim", "el sanatları", "kulüp", "5. sınıf"
+    ]
+  },
+  {
+    "dosya": "reels_hiphop_beat_282.mp3",
+    "tema": "reels_ritmik",
+    "bpm": 152.0,
+    "sure": 98.7,
+    "aciklama": "Modern Instagram Reels hip-hop/lo-fi ritmi; hızlı geçişli atölye ve spor videoları için",
+    "anahtar_kelimeler": [
+      "ritim", "hızlı", "spor", "basketbol", "beden eğitimi", "atölye", "vlog"
+    ]
+  }
+]

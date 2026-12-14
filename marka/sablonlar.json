@@ -1,0 +1,26 @@
+[
+  {
+    "name": "ŞABLON 1",
+    "settings": {
+      "altBaslik": "5. Sınıflar Robotik ve STEM",
+      "konu": "",
+      "sureMode": "auto",
+      "manualSure": 56,
+      "mod": "cerceve",
+      "fotoHareket": "yakinlas",
+      "gecisPaketi": "otomatik",
+      "ozelGecisler": [],
+      "gecisSuresi": "",
+      "muzikModu": "otomatik",
+      "muzikDosya": "uplifting_2_mixkit_839.mp3",
+      "ortamSesi": 0,
+      "stabilize": true,
+      "hizliGrafik": true,
+      "renkIyilestirme": true,
+      "lutAktif": true,
+      "ilerlemeCubugu": true,
+      "kalite": "yuksek"
+    },
+    "id": "526f2016"
+  }
+]
