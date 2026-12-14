@@ -12,7 +12,7 @@ Write-Host "=== Yeni Surum Hazirlaniyor: v$cleanVer ==="
 # 1. version.json guncelle
 $verObj = Get-Content "version.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $verObj.version = $cleanVer
-$verObj | ConvertTo-Json -Depth 4 | Set-Content "version.json" -Encoding UTF8
+[System.IO.File]::WriteAllText((Join-Path $root "version.json"), ($verObj | ConvertTo-Json -Depth 4), [System.Text.UTF8Encoding]::new($false))
 
 # 2. installer.iss AppVersion guncelle
 $iss = Get-Content "installer.iss" -Raw -Encoding UTF8

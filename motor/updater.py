@@ -39,7 +39,7 @@ class Updater:
                 "github_repo": "",
                 "release_asset": "OkulReels_Kurulum.exe",
             }
-        return json.loads(self.version_file.read_text(encoding="utf-8"))
+        return json.loads(self.version_file.read_text(encoding="utf-8-sig"))
 
     def save_repo(self, github_repo: str) -> Dict[str, Any]:
         data = self.read_local()
